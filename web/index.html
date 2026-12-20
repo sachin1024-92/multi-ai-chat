@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-AI Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Multi-AI Chat</h1>
+    <p class="sub">One prompt, several models, answers side by side. Runs in your browser; nothing is sent anywhere except to the models you add.</p>
+  </header>
+
+  <details id="models-panel">
+    <summary>Models (<span id="model-count">0</span> on)</summary>
+    <ul id="models"></ul>
+    <form id="add-model" autocomplete="off">
+      <h2>Add a model</h2>
+      <label>Name <input id="m-label" required placeholder="Llama on my laptop"></label>
+      <label>Type <select id="m-kind"></select></label>
+      <label>Base address <input id="m-base" placeholder="http://localhost:11434/v1"></label>
+      <label>Model ID <input id="m-model" placeholder="llama3.2"></label>
+      <label>API key (kept in memory only) <input id="m-key" type="password" placeholder="not needed for local servers"></label>
+      <p id="m-error" class="error" role="alert"></p>
+      <button type="submit">Add model</button>
+    </form>
+  </details>
+
+  <div class="bar">
+    <button id="new-chat" type="button">New chat</button>
+    <label class="history">Past chats <select id="history"></select></label>
+    <button id="export-md" type="button">Export Markdown</button>
+    <button id="export-json" type="button">Export JSON</button>
+    <button id="delete-chat" type="button">Delete chat</button>
+  </div>
+
+  <main id="panes" aria-live="polite"></main>
+
+  <form id="ask">
+    <textarea id="prompt" rows="3" placeholder="Ask all models at once (Ctrl+Enter to send)" required></textarea>
+    <button id="send" type="submit">Send</button>
+  </form>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
